@@ -1,0 +1,11 @@
+## LOG-1 (2026-12-11 14-02-12.tlog)
+flight date: PM 11.12.2026 (13:58 - 14:00)
+Pilot (RPiC): Matic Kern
+Pilot Assistant (DPA): Luka Rizman
+Location: Hans Christian Andersen Airport (airside flight line, 55.4755°N, 10.3278°E)
+Flight plan: -outdoor maiden flight and hover tests
+             -fly away (~10-12 m NW) and back towards the pilot
+             -climb to ~4.0 - 4.6 m relative altitude and land (2 flights: 38s, 67s)
+crash event: No crash
+
+Note: Submitted file is the QGroundControl .tlog telemetry log because the drone (with the microSD card containing the .ulg files) remained stored at the airport.

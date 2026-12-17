@@ -47,28 +47,30 @@
 \par\medskip
 \noindent\textbf{3.1}\quad\textbf{Antenna construction}
 
-We built a half-wave dipole antenna for $f = 434\,\mathrm{MHz}$. In free space, $\lambda = c/f \approx 69.12\,\mathrm{cm}$, giving $\frac{1}{4}\lambda \approx 17.28\,\mathrm{cm}$ per radial. Because wire insulation and end effects shorten the resonant length, we cut two PVC-insulated radials slightly longer at $190\,\mathrm{mm}$ each ($380\,\mathrm{mm}$ total) so we could tune upwards by trimming.
+The goal of this exercise was to build our own $434\,\mathrm{MHz}$ dipole antenna for the telemetry radio modem. At $434\,\mathrm{MHz}$, the wavelength is $\lambda = c/f \approx 69.1\,\mathrm{cm}$, which means each of the two antenna wires (radials) should be around a quarter wavelength ($\approx 17.3\,\mathrm{cm}$). We cut two standard insulated wires slightly longer, at $190\,\mathrm{mm}$ each ($380\,\mathrm{mm}$ in total), so we could later trim them down step by step until the antenna worked best at $434\,\mathrm{MHz}$.
 
-We stripped $5$--$7\,\mathrm{mm}$ of the outer coax jacket, soldered the braid to one radial, stripped $3$--$4\,\mathrm{mm}$ of the dielectric, and soldered the centre conductor to the other radial. Using a Keysight U1231A multimeter, we verified continuity to the SMA connector and confirmed no short circuit between the radials. The dipole was taped straight onto a wooden dowel with the coax routed at $90^\circ$ and a gentle bend radius. Figure~\ref{fig:antenna} shows the constructed antenna (its layout is identical before and after tuning, as only the radial tips were trimmed).
+To attach the wires to the coaxial cable, we stripped $5$--$7\,\mathrm{mm}$ of the black outer cover and soldered the metal braid to one wire, then stripped $3$--$4\,\mathrm{mm}$ of the inner white layer and soldered the middle wire to the other radial. We checked everything with a multimeter to make sure the two sides were not touching (no short circuit) and that both were properly connected to the cable plug. Finally, we taped the wires straight along a round wooden stick with the cable exiting at a $90^\circ$ angle and no sharp bends. Figure~\ref{fig:antenna} shows our antenna (it looked the same before tuning, just slightly longer at the ends).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=6.2cm,keepaspectratio]{images/antenna_final.jpg}
-    \caption{Constructed $434\,\mathrm{MHz}$ half-wave dipole antenna mounted on the wooden dowel with $90^\circ$ coax exit.}
+    \includegraphics[height=9.5cm,keepaspectratio]{images/antenna_final.jpg}
+    \caption{Our $434\,\mathrm{MHz}$ dipole antenna taped onto a wooden stick with the cable exiting at $90^\circ$.}
     \label{fig:antenna}
 \end{figure}
 
 \par\medskip
 \noindent\textbf{3.2}\quad\textbf{Antenna tuning (RigExpert)}
 
-We measured the SWR with the RigExpert analyser while holding the coax at least $0.5\,\mathrm{m}$ away so the antenna hung freely. Starting at $190\,\mathrm{mm}$ radials, we iteratively trimmed equal lengths from both ends and narrowed the scan span from $\pm 100\,\mathrm{MHz}$ to $\pm 50\,\mathrm{MHz}$ and finally $\pm 25\,\mathrm{MHz}$ (Table~\ref{tab:tuning}).
+The goal of this part was to tune our antenna so that it works best at $434\,\mathrm{MHz}$, meaning its SWR (Standing Wave Ratio) is as close to $1:1$ as possible at that frequency. We connected the antenna to the RigExpert analyser and held the cable at least $0.5\,\mathrm{m}$ away so the antenna hung freely without nearby objects disturbing the measurement.
+
+Because we started with longer wires ($190\,\mathrm{mm}$ on each side), the first scan showed the lowest SWR way below target, at around $340\,\mathrm{MHz}$. Step by step, we cut equal small pieces off both wire ends and measured again, while narrowing the frequency range on the analyser from $\pm 100\,\mathrm{MHz}$ to $\pm 50\,\mathrm{MHz}$ and finally $\pm 25\,\mathrm{MHz}$ to see the dip more clearly (Table~\ref{tab:tuning}).
 
 \begin{table}[H]
     \centering
     \small
     \begin{tabular}{c c c c c c c}
         \toprule
-        \textbf{Step} & \textbf{Trim (mm)} & \textbf{Radials (mm)} & \textbf{Span} & \textbf{$f_r$ (MHz)} & \textbf{Min SWR} & \textbf{SWR @ 434\,MHz} \\
+        \textbf{Step} & \textbf{Cut (mm)} & \textbf{Wire length (mm)} & \textbf{Scan range} & \textbf{Best freq. (MHz)} & \textbf{Min SWR} & \textbf{SWR at 434\,MHz} \\
         \midrule
         0 & 0  & 190 / 190 & $\pm 100\,\mathrm{MHz}$ & $\sim 340$   & $\sim 1.40$ & $\sim 7.0$  \\
         1 & 10 & 180 / 180 & $\pm 100\,\mathrm{MHz}$ & $\sim 366$   & $\sim 1.13$ & $\sim 5.5$  \\
@@ -80,56 +82,72 @@ We measured the SWR with the RigExpert analyser while holding the coax at least 
         Final & 0 & 152 / 152 & $\pm 25\,\mathrm{MHz}$ & $\sim 433$ & $\sim 1.15$ & $\sim 1.18$ \\
         \bottomrule
     \end{tabular}
-    \caption{Iterative RigExpert SWR tuning log.}
+    \caption{Our antenna tuning steps measured with the RigExpert.}
     \label{tab:tuning}
 \end{table}
 
-At $152\,\mathrm{mm}$ per radial ($304\,\mathrm{mm}$ total, shortening factor $304/345.6 \approx 0.880$), Step~6 slightly overshot to $437\,\mathrm{MHz}$. Securing the coax cleanly at $90^\circ$ and taping the wire ends pulled resonance onto $f_r \approx 433\,\mathrm{MHz}$ with $\mathrm{SWR} \approx 1.18:1$ at $434\,\mathrm{MHz}$. This corresponds to only $0.68\%$ reflected power ($-0.03\,\mathrm{dB}$ mismatch loss), well below the $1.5:1$ threshold. Figures~\ref{fig:swr_initial}--\ref{fig:swr_final} show the tuning progression.
+When both wires reached $152\,\mathrm{mm}$ ($304\,\mathrm{mm}$ total, which is slightly shorter than the theoretical $345.6\,\mathrm{mm}$), the best frequency slightly passed our target and landed at $437\,\mathrm{MHz}$. After we neatly fixed the cable at $90^\circ$ and taped down the wire ends, the dip moved right back to $\approx 433\,\mathrm{MHz}$, giving an SWR of $\approx 1.18:1$ at $434\,\mathrm{MHz}$. This is well below the $1.5:1$ limit and means less than $1\%$ of the signal power is reflected back, so the antenna is well tuned. Figures~\ref{fig:swr_initial}--\ref{fig:swr_final} show how the SWR curve shifted toward $434\,\mathrm{MHz}$ during tuning.
 
 \begin{figure}[H]
     \centering
-    \begin{minipage}[t]{0.46\textwidth}
+    \begin{minipage}[t]{0.47\textwidth}
         \centering
-        \includegraphics[height=5.0cm,keepaspectratio]{images/swr_scan_0_initial.jpg}
-        \caption{Initial SWR scan at $190\,\mathrm{mm}$ ($\pm 100\,\mathrm{MHz}$, $f_r \approx 340\,\mathrm{MHz}$).}
+        \includegraphics[angle=90,height=6.2cm,keepaspectratio]{images/swr_scan_0_initial.jpg}
+        \caption{First scan at $190\,\mathrm{mm}$ ($\pm 100\,\mathrm{MHz}$, dip at $\approx 340\,\mathrm{MHz}$).}
         \label{fig:swr_initial}
     \end{minipage}\hfill
-    \begin{minipage}[t]{0.46\textwidth}
+    \begin{minipage}[t]{0.47\textwidth}
         \centering
-        \includegraphics[height=5.0cm,keepaspectratio]{images/swr_scan_3_165mm.jpg}
-        \caption{Intermediate scan at $165\,\mathrm{mm}$ ($\pm 50\,\mathrm{MHz}$, $f_r \approx 400\,\mathrm{MHz}$).}
+        \includegraphics[height=6.2cm,keepaspectratio]{images/swr_scan_3_165mm.jpg}
+        \caption{Middle scan at $165\,\mathrm{mm}$ ($\pm 50\,\mathrm{MHz}$, dip at $\approx 400\,\mathrm{MHz}$).}
         \label{fig:swr_mid}
     \end{minipage}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{images/swr_scan_final_434mhz.jpg}
-    \caption{Final SWR scan at $152\,\mathrm{mm}$ ($\pm 25\,\mathrm{MHz}$): $f_r \approx 433\,\mathrm{MHz}$, $\mathrm{SWR}_{434} \approx 1.18:1$.}
+    \includegraphics[width=0.78\textwidth]{images/swr_scan_final_434mhz.jpg}
+    \caption{Final scan at $152\,\mathrm{mm}$ ($\pm 25\,\mathrm{MHz}$): dip at $\approx 433\,\mathrm{MHz}$, SWR at $434\,\mathrm{MHz}$ is $\approx 1.18:1$.}
     \label{fig:swr_final}
 \end{figure}
 
 \par\medskip
 \noindent\textbf{3.3}\quad\textbf{Antenna near-field obstacles}
 
-\textbf{Hand approaching along the coax ($< 0.5\,\mathrm{m}$):} Moving a hand closer increased the SWR and flattened the resonance dip. Compared to the free-hanging baseline ($\mathrm{SWR}_{434} \approx 1.18$, $f_r \approx 433\,\mathrm{MHz}$), a hand at $\approx 35\,\mathrm{cm}$ raised $\mathrm{SWR}_{434}$ to $\approx 1.35$ and lowered $f_r$ to $\approx 431\,\mathrm{MHz}$. At $\approx 20\,\mathrm{cm}$ (Figure~\ref{fig:nf_hand}), $\mathrm{SWR}_{434}$ rose to $\approx 1.72$ (min SWR $\approx 1.62$, above $1.5:1$) and $f_r$ shifted down to $426$--$427\,\mathrm{MHz}$. The hand adds capacitive loading (lowering $f_r$) and absorbs RF energy (flattening the dip).
+We tested how a hand and a metal office chair close to the antenna affect its SWR and best frequency (Table~\ref{tab:nearfield}).
 
-\textbf{Conducting obstacles:} Bringing the dipole within $\sim 15\,\mathrm{cm}$ of a metal office chair frame caused strong electromagnetic coupling. At strong coupling (Figure~\ref{fig:nf_chair}), $f_r$ dropped by $\approx 20\,\mathrm{MHz}$ to $\approx 413\,\mathrm{MHz}$ and $\mathrm{SWR}_{434}$ jumped to $\approx 2.2$. At moderate coupling, the curve broadened to min SWR $\approx 1.55$ ($\mathrm{SWR}_{434} \approx 1.60$, $f_r \approx 432\,\mathrm{MHz}$).
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{l c c c c}
+        \toprule
+        \textbf{Test case} & \textbf{Distance} & \textbf{Best freq. (MHz)} & \textbf{Min SWR} & \textbf{SWR at 434\,MHz} \\
+        \midrule
+        Free-hanging (baseline) & $> 50\,\mathrm{cm}$ & $\sim 433$ & $\sim 1.15$ & $\sim 1.18$ \\
+        Hand along cable & $\approx 35\,\mathrm{cm}$ & $\sim 431$ & $\sim 1.30$ & $\sim 1.35$ \\
+        Hand along cable (Fig.~\ref{fig:nf_hand}) & $\approx 20\,\mathrm{cm}$ & $\sim 426$--$427$ & $\sim 1.62$ & $\sim 1.72$ \\
+        Metal chair, moderate & $\approx 15\,\mathrm{cm}$ & $\sim 432$ & $\sim 1.55$ & $\sim 1.60$ \\
+        Metal chair, strong (Fig.~\ref{fig:nf_chair}) & $\approx 15\,\mathrm{cm}$ & $\sim 413$ & $\sim 1.30$ & $\sim 2.20$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Effect of nearby obstacles on our tuned $434\,\mathrm{MHz}$ dipole.}
+    \label{tab:nearfield}
+\end{table}
 
-\textbf{Angular sensitivity:} A half-wave dipole is most sensitive to obstacles at $90^\circ$ perpendicular to its axis (broadside), where radiation is strongest---especially when conductors are parallel to the radials. It is least sensitive along its axis ($0^\circ$ and $180^\circ$), where radiation nulls occur, although objects very close to the radial tips ($< 11\,\mathrm{cm}$) still cause capacitive detuning.
+Moving a hand closer lowered the best frequency and flattened the dip (SWR rose above $1.5:1$), while the metal chair caused an even larger shift ($\approx -20\,\mathrm{MHz}$, SWR $\approx 2.2$). The antenna is most sensitive to obstacles placed sideways ($90^\circ$ to the wires, especially parallel metal) and least sensitive above or below the wire tips ($0^\circ / 180^\circ$). Overall, our measurements confirm the theory: nearby bodies and conducting objects clearly detune the antenna and increase SWR, so on a drone the antenna should be mounted with free space around it, away from metal parts, batteries, and electronics.
 
 \begin{figure}[H]
     \centering
-    \begin{minipage}[t]{0.46\textwidth}
+    \begin{minipage}[t]{0.47\textwidth}
         \centering
-        \includegraphics[height=5.2cm,keepaspectratio]{images/nearfield_hand_2.jpg}
-        \caption{Hand at $\approx 20\,\mathrm{cm}$: $f_r \approx 426$--$427\,\mathrm{MHz}$, $\mathrm{SWR}_{434} \approx 1.72$.}
+        \includegraphics[angle=90,width=\linewidth]{images/nearfield_hand_2.jpg}
+        \caption{Hand at $\approx 20\,\mathrm{cm}$: dip drops to $426$--$427\,\mathrm{MHz}$, SWR at $434\,\mathrm{MHz}$ rises to $\approx 1.72$.}
         \label{fig:nf_hand}
     \end{minipage}\hfill
-    \begin{minipage}[t]{0.46\textwidth}
+    \begin{minipage}[t]{0.47\textwidth}
         \centering
-        \includegraphics[height=5.2cm,keepaspectratio]{images/nearfield_chair_1.jpg}
-        \caption{Metal chair at $\sim 15\,\mathrm{cm}$: $f_r \approx 413\,\mathrm{MHz}$, $\mathrm{SWR}_{434} \approx 2.2$.}
+        \includegraphics[angle=90,width=\linewidth]{images/nearfield_chair_1.jpg}
+        \caption{Metal chair at $\sim 15\,\mathrm{cm}$: dip drops to $\approx 413\,\mathrm{MHz}$, SWR at $434\,\mathrm{MHz}$ rises to $\approx 2.2$.}
         \label{fig:nf_chair}
     \end{minipage}
 \end{figure}
@@ -137,6 +155,8 @@ At $152\,\mathrm{mm}$ per radial ($304\,\mathrm{mm}$ total, shortening factor $3
 \par\medskip
 \noindent\textbf{3.4}\quad\textbf{Outdoor range test}
 
-\textit{To be completed after the outdoor range test.}
+To prepare for the outdoor range test, we adapted the Module~7 ROS2 scripts into two logging nodes, \texttt{log\_global\_pos.py} and \texttt{log\_radio\_rssi.py}, which save timestamped GNSS positions and local/remote RSSI values (in dBm) directly to CSV files for both the reference run and our custom dipole run.
+
+Unfortunately, we were not able to run the outdoor test before the submission deadline because our flight controller and telemetry modems are currently stored at the airfield where we started building our drone. Once we have access to the hardware again, we will perform both walks (with the standard antennas and with our $434\,\mathrm{MHz}$ dipole on the ground station) to plot RSSI against distance and determine how much higher gain our antenna provides.
 
 \end{document}

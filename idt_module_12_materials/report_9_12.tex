@@ -1,0 +1,194 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- Packages and general settings ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2cm]{geometry}
+\usepackage{times}
+\usepackage{setspace}
+\setstretch{1.12}
+
+\usepackage{graphicx}
+\graphicspath{{report_images/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% --- Header and footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Optional: format web links as footnotes
+\newcommand{\weburl}[1]{\footnote{\url{#1}}}
+
+\begin{document}
+
+% ==============================================================================
+% Front page
+% ==============================================================================
+
+\begin{titlepage}
+    \centering
+    \vspace*{3cm}
+
+    {\Huge \bfseries Modules 9--12: Drone Build and Flight Testing}\\[1cm]
+    {\large Course: Introduction to Drone Technology}\\[3cm]
+
+    \textbf{\Large Participating Students (Team 07):}\\[0.8cm]
+
+    \begin{center}
+        Luka Rizman (luriz26@student.sdu.dk)\\[0.3cm]
+        Matic Kern (maker26@student.sdu.dk)\\[0.3cm]
+    \end{center}
+
+    \vfill
+
+    {\large \textbf{Date:} \today}
+
+    \vspace*{1.5cm}
+\end{titlepage}
+
+% ==============================================================================
+% Main content
+% ==============================================================================
+
+\clearpage
+\pagenumbering{arabic}
+
+% ------------------------------------------------------------------------------
+% 1 Drone Construction and Configuration
+% ------------------------------------------------------------------------------
+\par\medskip
+\noindent\textbf{1}\quad\textbf{Drone Construction and Configuration}
+
+\par\smallskip
+We built a simple and strong wooden quadcopter using two identical wooden beams crossed into an X shape, with four short wooden dowels screwed onto the ends as landing legs. Four brushless motors with propellers were mounted at the ends of the arms and connected through four ESCs to a power board underneath the center, while the Pixhawk 4 Mini, GPS and compass mast, telemetry radio, ExpressLRS receiver, and 4S LiPo battery were attached with Velcro straps and tape (Fig.~\ref{fig:build}).
+
+\par\smallskip
+After an instructor checked the wiring, we set up the drone in QGroundControl by calibrating the sensors and the radio in Mode~2, configuring a three position flight mode switch (\texttt{Stabilized}, \texttt{Position}, \texttt{Mission}) and an emergency kill switch, and setting the 4S battery voltage divider ($16.7\text{ V}$). Finally, we assigned Motors~1 to 4 on \texttt{PWM AUX 1 to 4} and tested every motor without propellers to confirm the right order and spin direction.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{build_top.jpg}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{build_side.jpg}
+    \end{minipage}
+    \caption{Our wooden frame drone on the workbench showing the crossed beams, motors, Pixhawk 4 Mini, GPS mast, wiring, and wooden dowel landing legs.}
+    \label{fig:build}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+% 2 Fly Day 1: Drone Cage and Outdoor Maiden Flights
+% ------------------------------------------------------------------------------
+\par\medskip
+\noindent\textbf{2}\quad\textbf{Fly Day 1: Drone Cage and First Outdoor Flights (11 Dec 2026)}
+
+\par\smallskip
+On the first flight day, we tested the drone indoors inside the SDU drone cage in stabilized mode (Fig.~\ref{fig:day1_photos}, left). The drone lifted off smoothly and held steady during four short hover tests lasting between 13 and 62\,s each. Later in the afternoon we moved airside to the Hans Christian Andersen Airport runway and flew manually in position mode (Fig.~\ref{fig:day1_photos}, right). Both outdoor flights (41\,s up to 4.0\,m, and 69\,s up to 4.6\,m) went smoothly with zero crashes, and the drone held position well (Fig.~\ref{fig:day1_plot}).
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.44\textwidth}
+        \centering
+        \includegraphics[height=6.2cm,keepaspectratio]{flyday1_cage.jpg}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.54\textwidth}
+        \centering
+        \includegraphics[height=6.2cm,keepaspectratio]{flyday1_sky.jpg}
+    \end{minipage}
+    \caption{Fly Day 1: indoor hover test in the SDU drone cage (left) and outdoor maiden flight over the runway at HCA Airport (right).}
+    \label{fig:day1_photos}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{plot_flyday1.png}
+    \caption{Fly Day 1 outdoor flight: horizontal GPS track (left) and smooth altitude profile reaching 4.6\,m over 69\,s (right).}
+    \label{fig:day1_plot}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+% 3 Fly Day 2: Autonomous Mission Flights
+% ------------------------------------------------------------------------------
+\par\medskip
+\noindent\textbf{3}\quad\textbf{Fly Day 2: Successful Autonomous Mission (18 Dec 2026)}
+
+\par\smallskip
+On the second flight day we created a simple 93\,m autonomous waypoint loop over the runway in QGroundControl (Fig.~\ref{fig:day2_plan}). During our first morning test (95\,s), the drone flew the waypoints fine, but when Return to Launch triggered at the end, it suddenly climbed to 26\,m because the default \texttt{RTL\_RETURN\_ALT} parameter was still at 30\,m. The pilot took back manual control and landed safely.
+
+\par\smallskip
+After lowering \texttt{RTL\_RETURN\_ALT} to 10\,m, we flew the mission again (91\,s). This time everything worked from start to finish. We took off manually in position mode, switched to mission mode, and the drone flew the full loop between 5 and 10\,m altitude and landed by itself (Fig.~\ref{fig:day2_plot}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{plan_success.png}
+    \caption{QGroundControl autonomous mission plan (92.9\,m total) flown successfully on Fly Day 2.}
+    \label{fig:day2_plan}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{plot_flyday2_auto.png}
+    \caption{Fly Day 2 autonomous flights: completed GPS loop (left) and altitude comparison showing the 26\,m RTL climb now fixed (right).}
+    \label{fig:day2_plot}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+% 4 Final Flight Crash and Analysis
+% ------------------------------------------------------------------------------
+\par\medskip
+\noindent\textbf{4}\quad\textbf{Final Flight Crash and Log Analysis}
+
+\par\smallskip
+For our last flight of the day, we uploaded a longer 208\,m figure eight mission plan (Fig.~\ref{fig:crash_plan}). The drone took off autonomously and climbed normally to about 7.7\,m above takeoff. At $t = 17.5\text{ s}$, while flying straight and level, the drone suddenly rolled violently to the left by $115^\circ$ and dropped onto the asphalt runway.
+
+\par\smallskip
+Checking the recorded flight data (Fig.~\ref{fig:crash_plot}) shows what happened. Right at $17.5\text{ s}$, the flight controller pushed \textbf{Motor~3 (front left)} straight to 100\% output and cut the right side motors (M1 and M4) to 0\%, yet the drone still rolled hard to the left until PX4 reported an attitude roll failure. This means Motor~3 suddenly lost thrust in the air, likely from an ESC or motor failure or a loose connection. The battery voltage was still healthy ($14.8\text{ V}$). On impact with the asphalt, the front left propeller broke off, two wooden landing legs snapped, and a few thin signal wires pulled out, while the wooden cross frame and main electronics survived (Fig.~\ref{fig:crash_photos}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{plan_crash.png}
+    \caption{Planned figure eight autonomous mission (208.2\,m total) attempted on the final flight.}
+    \label{fig:crash_plan}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{crash_drone.jpg}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{crash_motor3.jpg}
+    \end{minipage}
+    \caption{Drone on the runway right after impact (left) and closer view of the broken front left propeller hub on Motor~3 (right).}
+    \label{fig:crash_photos}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{plot_crash.png}
+    \caption{Recorded crash data: at $17.5\text{ s}$, Motor~3 saturates at 100\% while M1 and M4 drop to 0\% (left), and the drone rolls uncontrollably to the left by $115^\circ$ (right).}
+    \label{fig:crash_plot}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+% 5 Good Things, Bad Things, and What We Learned
+% ------------------------------------------------------------------------------
+\par\medskip
+\noindent\textbf{5}\quad\textbf{Good Things, Bad Things, and What We Learned}
+
+\par\smallskip
+Our simple wooden frame was cheap, strong enough to survive a hard crash, and flew well in both manual and autonomous modes. The main issues were high frame vibrations, an unexpected 26\,m Return to Launch climb, and the sudden loss of thrust on Motor~3 that ended in a crash. From this project we learned to always check safety parameters before flying, secure all wiring carefully, and use flight data to understand what really happened.
+
+\end{document}
